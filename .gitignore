@@ -1,0 +1,16 @@
+
+# Hadoop and Spark installations
+hadoop-3.5.0/
+spark-4.2.0-bin-hadoop3/
+downloads/
+
+# HDFS local storage
+hdfs-data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE and environment files
+.vscode/
+.env

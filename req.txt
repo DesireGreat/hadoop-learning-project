@@ -1,0 +1,201 @@
+akanksha@Akanksha:/mnt/d/Hadoop-Spark-Practical$ jps
+490 Jps
+akanksha@Akanksha:/mnt/d/Hadoop-Spark-Practical$ sudo service ssh start
+[sudo] password for akanksha: 
+akanksha@Akanksha:/mnt/d/Hadoop-Spark-Practical$ ssh localhost
+Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 6.18.33.2-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Mon Oct  5 20:13:16 UTC 2026
+
+  System load:  0.03                Processes:             35
+  Usage of /:   0.3% of 1006.85GB   Users logged in:       1
+  Memory usage: 5%                  IPv4 address for eth0: 172.22.248.254
+  Swap usage:   0%
+
+New release '26.04.1 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+Last login: Mon Oct  5 13:30:54 2026 from 127.0.0.1
+akanksha@Akanksha:~$ start-dfs.sh
+Starting namenodes on [localhost]
+Starting datanodes
+Starting secondary namenodes [Akanksha]
+akanksha@Akanksha:~$ jps
+832 DataNode
+1285 Jps
+730 NameNode
+1021 SecondaryNameNode
+akanksha@Akanksha:~$ cd /mnt/d/Hadoop-Spark-Practical
+akanksha@Akanksha:/mnt/d/Hadoop-Spark-Practical$ cd /mnt/d/Hadoop-Spark-Practical/programs
+akanksha@Akanksha:/mnt/d/Hadoop-Spark-Practical/programs$ spark-submit sales_analysis.py
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/10/05 20:16:05 WARN Utils: Your hostname, Akanksha, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/10/05 20:16:05 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/10/05 20:16:08 INFO SparkContext: Running Spark version 4.2.0
+26/10/05 20:16:08 INFO SparkContext: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/10/05 20:16:08 INFO SparkContext: Java version 21.0.12.1+1-1-24.04.4-Ubuntu
+26/10/05 20:16:09 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/10/05 20:16:09 INFO ResourceUtils: ==============================================================
+26/10/05 20:16:09 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/10/05 20:16:09 INFO ResourceUtils: ==============================================================
+26/10/05 20:16:09 INFO SparkContext: Submitted application: Sales Analysis
+26/10/05 20:16:10 INFO SecurityManager: Changing view acls to: akanksha
+26/10/05 20:16:10 INFO SecurityManager: Changing modify acls to: akanksha
+26/10/05 20:16:10 INFO SecurityManager: Changing view acls groups to: akanksha
+26/10/05 20:16:10 INFO SecurityManager: Changing modify acls groups to: akanksha
+26/10/05 20:16:10 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: akanksha groups with view permissions: EMPTY; users with modify permissions: akanksha; groups with modify permissions: EMPTY; RPC SSL disabled
+26/10/05 20:16:12 INFO Utils: Successfully started service 'sparkDriver' on port 37725.
+26/10/05 20:16:12 INFO SparkEnv: Registering MapOutputTracker
+26/10/05 20:16:12 INFO SparkEnv: Registering BlockManagerMaster
+26/10/05 20:16:13 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/10/05 20:16:13 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/10/05 20:16:13 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/10/05 20:16:13 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f095e0a4-9751-4a06-9f0d-c3349436ef7f
+26/10/05 20:16:13 INFO SparkEnv: Registering OutputCommitCoordinator
+26/10/05 20:16:15 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/10/05 20:16:15 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/10/05 20:16:16 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/10/05 20:16:16 INFO ResourceProfile: Limiting resource is cpu
+26/10/05 20:16:16 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/10/05 20:16:16 INFO SecurityManager: Changing view acls to: akanksha
+26/10/05 20:16:16 INFO SecurityManager: Changing modify acls to: akanksha
+26/10/05 20:16:16 INFO SecurityManager: Changing view acls groups to: akanksha
+26/10/05 20:16:16 INFO SecurityManager: Changing modify acls groups to: akanksha
+26/10/05 20:16:16 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: akanksha groups with view permissions: EMPTY; users with modify permissions: akanksha; groups with modify permissions: EMPTY; RPC SSL disabled
+26/10/05 20:16:16 INFO Executor: Starting executor ID driver on host 10.255.255.254
+26/10/05 20:16:16 INFO Executor: Running Spark version 4.2.0
+26/10/05 20:16:16 INFO Executor: OS info Linux, 6.18.33.2-microsoft-standard-WSL2, amd64
+26/10/05 20:16:16 INFO Executor: Java version 21.0.12.1+1-1-24.04.4-Ubuntu
+26/10/05 20:16:16 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/10/05 20:16:16 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4318a5cf for default.
+26/10/05 20:16:17 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43943.
+26/10/05 20:16:17 INFO NettyBlockTransferService: Server created on 10.255.255.254:43943
+26/10/05 20:16:17 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/10/05 20:16:17 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 10.255.255.254, 43943, None)
+26/10/05 20:16:17 INFO BlockManagerMasterEndpoint: Registering block manager 10.255.255.254:43943 with 434.4 MiB RAM, BlockManagerId(driver, 10.255.255.254, 43943, None)
+26/10/05 20:16:17 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 10.255.255.254, 43943, None)
+26/10/05 20:16:17 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 10.255.255.254, 43943, None)
+
+===== SALES DATA =====
++--------+----------+-----------+-----+--------+-------+
+|order_id|   product|   category|price|quantity|   city|
++--------+----------+-----------+-----+--------+-------+
+|    1001|    Laptop|Electronics|65000|       1| Ranchi|
+|    1002|     Mouse|Electronics| 1200|       2|  Delhi|
+|    1003|  Keyboard|Electronics| 2500|       1| Mumbai|
+|    1004|   Monitor|Electronics|18000|       2| Ranchi|
+|    1005|     Chair|  Furniture| 7500|       1|Kolkata|
+|    1006|      Desk|  Furniture|12000|       1|  Delhi|
+|    1007|Headphones|Electronics| 3500|       3| Ranchi|
+|    1008|    Laptop|Electronics|65000|       1| Mumbai|
+|    1009|     Table|  Furniture| 9500|       2|Kolkata|
+|    1010|     Mouse|Electronics| 1200|       5| Ranchi|
+|    1011|  Keyboard|Electronics| 2500|       2|  Delhi|
+|    1012|     Chair|  Furniture| 7500|       2| Mumbai|
+|    1013|   Monitor|Electronics|18000|       1|Kolkata|
+|    1014|    Laptop|Electronics|65000|       2| Ranchi|
+|    1015|      Desk|  Furniture|12000|       1| Mumbai|
+|    1016|Headphones|Electronics| 3500|       4|  Delhi|
+|    1017|     Mouse|Electronics| 1200|       3|Kolkata|
+|    1018|     Table|  Furniture| 9500|       1| Ranchi|
+|    1019|   Monitor|Electronics|18000|       2|  Delhi|
+|    1020|    Laptop|Electronics|65000|       1|Kolkata|
++--------+----------+-----------+-----+--------+-------+
+
+
+===== DATA SCHEMA =====
+root
+ |-- order_id: integer (nullable = true)
+ |-- product: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- price: integer (nullable = true)
+ |-- quantity: integer (nullable = true)
+ |-- city: string (nullable = true)
+
+
+===== SALES WITH REVENUE =====
++--------+----------+-----------+-----+--------+-------+-------+
+|order_id|   product|   category|price|quantity|   city|revenue|
++--------+----------+-----------+-----+--------+-------+-------+
+|    1001|    Laptop|Electronics|65000|       1| Ranchi|  65000|
+|    1002|     Mouse|Electronics| 1200|       2|  Delhi|   2400|
+|    1003|  Keyboard|Electronics| 2500|       1| Mumbai|   2500|
+|    1004|   Monitor|Electronics|18000|       2| Ranchi|  36000|
+|    1005|     Chair|  Furniture| 7500|       1|Kolkata|   7500|
+|    1006|      Desk|  Furniture|12000|       1|  Delhi|  12000|
+|    1007|Headphones|Electronics| 3500|       3| Ranchi|  10500|
+|    1008|    Laptop|Electronics|65000|       1| Mumbai|  65000|
+|    1009|     Table|  Furniture| 9500|       2|Kolkata|  19000|
+|    1010|     Mouse|Electronics| 1200|       5| Ranchi|   6000|
+|    1011|  Keyboard|Electronics| 2500|       2|  Delhi|   5000|
+|    1012|     Chair|  Furniture| 7500|       2| Mumbai|  15000|
+|    1013|   Monitor|Electronics|18000|       1|Kolkata|  18000|
+|    1014|    Laptop|Electronics|65000|       2| Ranchi| 130000|
+|    1015|      Desk|  Furniture|12000|       1| Mumbai|  12000|
+|    1016|Headphones|Electronics| 3500|       4|  Delhi|  14000|
+|    1017|     Mouse|Electronics| 1200|       3|Kolkata|   3600|
+|    1018|     Table|  Furniture| 9500|       1| Ranchi|   9500|
+|    1019|   Monitor|Electronics|18000|       2|  Delhi|  36000|
+|    1020|    Laptop|Electronics|65000|       1|Kolkata|  65000|
++--------+----------+-----------+-----+--------+-------+-------+
+
+
+===== TOTAL REVENUE =====
+₹534000
+
+===== REVENUE BY PRODUCT =====
++----------+-------------+
+|   product|total_revenue|
++----------+-------------+
+|    Laptop|       325000|
+|   Monitor|        90000|
+|     Table|        28500|
+|Headphones|        24500|
+|      Desk|        24000|
+|     Chair|        22500|
+|     Mouse|        12000|
+|  Keyboard|         7500|
++----------+-------------+
+
+
+===== REVENUE BY CITY =====
++-------+-------------+
+|   city|total_revenue|
++-------+-------------+
+| Ranchi|       257000|
+|Kolkata|       113100|
+| Mumbai|        94500|
+|  Delhi|        69400|
++-------+-------------+
+
+
+===== QUANTITY SOLD BY PRODUCT =====
++----------+--------------+
+|   product|total_quantity|
++----------+--------------+
+|     Mouse|            10|
+|Headphones|             7|
+|    Laptop|             5|
+|   Monitor|             5|
+|     Chair|             3|
+|     Table|             3|
+|  Keyboard|             3|
+|      Desk|             2|
++----------+--------------+
+
+
+===== REVENUE BY CATEGORY =====
++-----------+-------------+
+|   category|total_revenue|
++-----------+-------------+
+|Electronics|       459000|
+|  Furniture|        75000|
++-----------+-------------+
+
+akanksha@Akanksha:/mnt/d/Hadoop-Spark-Practical/programs$ 

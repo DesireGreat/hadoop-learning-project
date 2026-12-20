@@ -1,0 +1,5 @@
+Hadoop is a distributed storage system.
+Apache Spark is used for fast data processing.
+HDFS stores large files across DataNodes.
+Spark can read data directly from HDFS.
+Hadoop and Spark are important technologies in big data.
