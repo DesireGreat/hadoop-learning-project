@@ -1,5 +1,3 @@
-# hadoop-learning-project
-Hands-on Big Data project using Hadoop HDFS and Apache Spark (PySpark) for distributed data storage, Word Count, and sales data analysis.
 # Hadoop & Apache Spark – Big Data Practical
 
 A hands-on Big Data project demonstrating distributed data storage using **Hadoop HDFS** and data processing using **Apache Spark (PySpark)**.
